@@ -1,0 +1,2 @@
+# Optional: only needed when OPENAI_API_KEY is set
+openai>=1.55.0

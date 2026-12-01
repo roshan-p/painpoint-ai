@@ -1,0 +1,20 @@
+[
+  {
+    "id": "m1",
+    "from": "customer@example.com",
+    "subject": "Cannot login — production down",
+    "body": "Our team cannot access the portal since 9am. This is blocking payroll."
+  },
+  {
+    "id": "m2",
+    "from": "sales@partner.co",
+    "subject": "Question about pricing tiers",
+    "body": "Hi, could you share the difference between Pro and Enterprise for 200 seats?"
+  },
+  {
+    "id": "m3",
+    "from": "noreply@newsletter.io",
+    "subject": "Weekly digest",
+    "body": "Top stories this week in fintech."
+  }
+]

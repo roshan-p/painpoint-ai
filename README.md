@@ -1,38 +1,51 @@
 # Painpoint AI
 
-Small, runnable experiments that use AI (or deterministic stand-ins) to address recurring business pain points: inbox overload, meeting follow-through, and noisy operational reports.
-
-Each demo is self-contained, runs without paid services, and can be upgraded to a real LLM by setting `OPENAI_API_KEY`.
+**NestJS + Node.js** demos that target recurring business pain points. Each module runs from the CLI without paid services; set `OPENAI_API_KEY` to upgrade inbox triage to an LLM.
 
 ## Pain points covered
 
-| Area | Problem | Demo |
-|------|---------|------|
-| Customer ops | Support inbox never gets triaged consistently | `demos/inbox_triage` |
-| People ops | Action items disappear after meetings | `demos/meeting_actions` |
-| Finance ops | Spreadsheet anomalies are caught too late | `demos/spend_anomaly` |
+| Area | Problem | Module | Command |
+|------|---------|--------|---------|
+| Customer ops | Support inbox never gets triaged consistently | `InboxTriageModule` | `npm run demo:inbox` |
+| People ops | Action items disappear after meetings | `MeetingActionsModule` | `npm run demo:meeting` |
+| Finance ops | Spreadsheet anomalies are caught too late | `SpendAnomalyModule` | `npm run demo:spend` |
 
-See [docs/pain-points.md](docs/pain-points.md) for problem framing, success metrics, and how to extend each demo.
+See [docs/pain-points.md](docs/pain-points.md) for metrics and how to extend each demo.
 
 ## Quick start
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env   # optional, for LLM-backed paths
+npm install
+cp .env.example .env   # optional
 
-python demos/inbox_triage/run.py
-python demos/meeting_actions/run.py
-python demos/spend_anomaly/run.py
+npm run demo:inbox
+npm run demo:meeting
+npm run demo:spend
+# or
+npm run demo:all
+```
+
+Requires **Node 20+**. Demos bootstrap a NestJS application context (no HTTP server) and call the relevant service.
+
+## Layout
+
+```
+src/
+  app.module.ts
+  inbox-triage/      # service + module
+  meeting-actions/
+  spend-anomaly/
+  cli/               # thin entrypoints for npm scripts
+data/
+  sample_messages.json
 ```
 
 ## Principles
 
-- **Ship a thin slice** — one script, sample input, clear stdout.
+- **Ship a thin slice** — one Nest module per pain point, CLI-first.
 - **No secrets in git** — keys only via environment.
-- **Business-first** — each demo states the stakeholder, metric, and failure mode.
-- **Replaceable AI** — heuristics first; swap in an API when you are ready.
+- **Business-first** — each demo states the stakeholder and failure mode in stdout.
+- **Replaceable AI** — heuristics first; OpenAI when you are ready.
 
 ## License
 

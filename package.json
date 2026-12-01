@@ -1,0 +1,32 @@
+{
+  "name": "painpoint-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NestJS demos targeting business pain points with optional LLM upgrade",
+  "scripts": {
+    "build": "nest build",
+    "start": "nest start",
+    "demo:inbox": "tsx src/cli/run-inbox.ts",
+    "demo:meeting": "tsx src/cli/run-meeting.ts",
+    "demo:spend": "tsx src/cli/run-spend.ts",
+    "demo:all": "npm run demo:inbox && npm run demo:meeting && npm run demo:spend",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "openai": "^4.77.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@nestjs/schematics": "^11.0.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

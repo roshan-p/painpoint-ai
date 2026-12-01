@@ -8,7 +8,7 @@
 
 **Approach:** Classify each message into urgency × topic. Start with keyword rules; optionally call an LLM for ambiguous threads.
 
-**Demo:** `demos/inbox_triage/run.py`
+**Demo:** `npm run demo:inbox` (`InboxTriageModule`)
 
 ---
 
@@ -20,7 +20,7 @@
 
 **Approach:** Extract tasks, owners, and dates from transcript text. Heuristic extraction first; LLM for messy notes.
 
-**Demo:** `demos/meeting_actions/run.py`
+**Demo:** `npm run demo:meeting` (`MeetingActionsModule`)
 
 ---
 
@@ -32,7 +32,7 @@
 
 **Approach:** Flag rows that match simple anomaly patterns before a human opens the sheet.
 
-**Demo:** `demos/spend_anomaly/run.py`
+**Demo:** `npm run demo:spend` (`SpendAnomalyModule`)
 
 ---
 
